@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ananya Writes — Personal Blog</title>
+
+  <!-- Google Fonts: Fraunces (warm editorial serif) & DM Sans (clean casual body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            paper: '#FFFFFF',
+            sand: '#F2ECE2',
+            borderSand: '#E8DFD3',
+            espresso: '#262320',
+            mutedInk: '#6E655D',
+            terracotta: '#C66B4F',
+            terracottaDark: '#A8543B',
+            sage: '#6C8773',
+            sageSoft: '#EAF0EB',
+            darkBg: '#1C1917',
+            darkCard: '#262220',
+            darkBorder: '#3A3430',
+            darkCream: '#F5EFE6',
+            darkMuted: '#A89F96',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+
+    /* Editorial article prose styling */
+    .article-prose h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+    .article-prose h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 1.35rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+    .article-prose p {
+      margin-bottom: 1.1rem;
+      line-height: 1.8;
+    }
+    .article-prose ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.1rem;
+    }
+    .article-prose li {
+      margin-bottom: 0.4rem;
+      line-height: 1.7;
+    }
+    .article-prose blockquote {
+      border-left: 3px solid #C66B4F;
+      padding: 0.5rem 1.1rem;
+      margin: 1.4rem 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      opacity: 0.9;
+      background: rgba(198, 107, 79, 0.06);
+      border-radius: 0 0.75rem 0.75rem 0;
+    }
+    .article-prose pre {
+      background: #262320;
+      color: #F5EFE6;
+      padding: 1rem 1.15rem;
+      border-radius: 0.85rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 1.25rem 0;
+    }
+    .article-prose img {
+      border-radius: 1rem;
+      margin: 1.4rem auto;
+      max-height: 460px;
+      width: auto;
+      max-width: 100%;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(38, 35, 32, 0.08);
+    }
+    .article-prose a {
+      color: #C66B4F;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+    .article-prose a:hover {
+      color: #A8543B;
+    }
+
+    /* Placeholder for contenteditable editor */
+    #editor-content:empty:before {
+      content: attr(data-placeholder);
+      color: #A89F96;
+      pointer-events: none;
+    }
+
+    /* ==================== DIDLI DIDLI WHOOSHH EASTER EGG ==================== */
+    @keyframes didliPop1 {
+      0%   { opacity: 0; transform: translateY(36px) scale(0.55) rotate(-10deg); }
+      55%  { opacity: 1; transform: translateY(-8px) scale(1.12) rotate(4deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-3deg); }
+    }
+    @keyframes didliPop2 {
+      0%   { opacity: 0; transform: translateY(36px) scale(0.55) rotate(10deg); }
+      55%  { opacity: 1; transform: translateY(-10px) scale(1.14) rotate(-4deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(3deg); }
+    }
+    @keyframes whooshSwoop {
+      0%   { opacity: 0; transform: translateX(-90px) skewX(-22deg) scale(0.75); }
+      55%  { opacity: 1; transform: translateX(14px) skewX(8deg) scale(1.12); }
+      100% { opacity: 1; transform: translateX(0) skewX(-4deg) scale(1); }
+    }
+    @keyframes whooshCaptionIn {
+      0%   { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes swooshDraw {
+      0%   { stroke-dashoffset: 380; opacity: 0; }
+      25%  { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.9; }
+    }
+    @keyframes stageWhooshExit {
+      0%   { opacity: 1; transform: translateX(0) skewX(0deg) scale(1); }
+      30%  { opacity: 1; transform: translateX(-18px) skewX(-6deg) scale(1.03); }
+      100% { opacity: 0; transform: translateX(115vw) skewX(-22deg) scale(0.85); }
+    }
+    @keyframes confettiBurst {
+      0%   { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.45); }
+    }
+
+    .anim-didli-1 {
+      animation: didliPop1 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s forwards;
+    }
+    .anim-didli-2 {
+      animation: didliPop2 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.40s forwards;
+    }
+    .anim-whoosh-word {
+      animation: whooshSwoop 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+    }
+    .anim-whoosh-caption {
+      animation: whooshCaptionIn 0.45s ease 1.15s forwards;
+    }
+    .anim-swoosh-path {
+      stroke-dasharray: 380;
+      stroke-dashoffset: 380;
+      animation: swooshDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+    }
+    .anim-stage-exit {
+      animation: stageWhooshExit 0.55s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    }
+    .confetti-piece {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: confettiBurst var(--dur) cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-cream text-espresso dark:bg-darkBg dark:text-darkCream transition-colors duration-200 selection:bg-terracotta/20">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-darkBg/90 backdrop-blur-md border-b border-borderSand dark:border-darkBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button id="brand-home-btn" type="button" class="flex items-baseline gap-1.5 text-left group focus:outline-none">
+        <span class="font-serif text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-espresso dark:text-darkCream group-hover:opacity-85 transition-opacity">
+          Ananya <span class="italic font-medium text-terracotta">Writes</span>
+        </span>
+      </button>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- About Ananya Button -->
+        <button id="nav-about-btn" type="button" class="px-3 py-2 rounded-xl text-sm font-medium text-mutedInk dark:text-darkMuted hover:text-espresso dark:hover:text-darkCream hover:bg-sand/60 dark:hover:bg-darkCard transition-colors">
+          About
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" title="Toggle warm dark mode" class="p-2.5 rounded-xl border border-borderSand dark:border-darkBorder bg-paper dark:bg-darkCard text-mutedInk dark:text-darkMuted hover:text-espresso dark:hover:text-darkCream transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Write Note Button (Visible when Author Signed In) -->
+        <button id="nav-write-btn" type="button" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span>Write Note</span>
+        </button>
+
+        <!-- Author Sign In / Signed-In Pill -->
+        <button id="nav-auth-btn" type="button" class="px-3.5 py-2 rounded-xl border border-borderSand dark:border-darkBorder bg-paper dark:bg-darkCard hover:bg-sand dark:hover:bg-darkBorder text-sm font-medium text-espresso dark:text-darkCream transition-colors">Author Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ========== VIEW 1: PUBLIC BLOG FEED ========== -->
+    <section id="feed-view" class="space-y-9">
+      <!-- Casual Personal Welcome Banner -->
+      <div class="rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-terracotta/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-24 -bottom-16 w-44 h-44 rounded-full bg-sage/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative max-w-2xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sageSoft dark:bg-sage/20 text-sage text-xs font-semibold tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            Personal Journal &amp; Notes
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso dark:text-darkCream leading-tight">
+            Hey, I'm Ananya.
+          </h1>
+          <p class="text-base sm:text-lg text-mutedInk dark:text-darkMuted leading-relaxed">
+            Welcome to my little corner of the internet — a cozy space for slow Sunday thoughts, book notes, playlists, photos, and everyday stories worth remembering.
+          </p>
+          <div class="pt-1">
+            <button id="banner-about-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta hover:text-terracottaDark transition-colors">
+              <span>More about Ananya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author-only Published / Drafts Switcher -->
+      <div id="author-feed-tabs" class="hidden items-center gap-2 border-b border-borderSand dark:border-darkBorder pb-3">
+        <button id="tab-published-btn" type="button" class="px-4 py-1.5 rounded-xl text-sm font-semibold bg-espresso text-cream dark:bg-darkCream dark:text-espresso transition-colors">
+          Published
+        </button>
+        <button id="tab-drafts-btn" type="button" class="px-4 py-1.5 rounded-xl text-sm font-medium text-mutedInk dark:text-darkMuted hover:bg-sand dark:hover:bg-darkCard transition-colors">
+          Drafts <span id="drafts-count-badge" class="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-terracotta/15 text-terracotta">0</span>
+        </button>
+      </div>
+
+      <!-- Search & Tag Filter Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Tag Pills -->
+        <div id="tag-filter-bar" class="flex flex-wrap items-center gap-2"></div>
+
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-64">
+          <svg class="w-4 h-4 text-mutedInk dark:text-darkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input id="search-input" type="text" placeholder="Search notes..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/70 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+      </div>
+
+      <!-- Posts Grid -->
+      <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty Search / Feed State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder">
+        <p class="font-serif text-xl font-medium text-espresso dark:text-darkCream mb-1">No notes match that yet</p>
+        <p class="text-sm text-mutedInk dark:text-darkMuted">Try clearing your search or choosing another tag.</p>
+      </div>
+    </section>
+
+    <!-- ========== VIEW 2: FULL ARTICLE READER ========== -->
+    <section id="reader-view" class="max-w-3xl mx-auto hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button id="reader-back-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-mutedInk dark:text-darkMuted hover:text-espresso dark:hover:text-darkCream transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Back to all notes
+        </button>
+
+        <!-- Author Actions (Visible when signed in) -->
+        <div id="reader-author-actions" class="items-center gap-2 hidden">
+          <button id="reader-pin-btn" type="button" class="px-3.5 py-1.5 rounded-xl border border-borderSand dark:border-darkBorder bg-paper dark:bg-darkCard hover:bg-sand dark:hover:bg-darkBorder text-sm font-medium transition-colors">
+            Pin
+          </button>
+          <button id="reader-edit-btn" type="button" class="px-3.5 py-1.5 rounded-xl border border-borderSand dark:border-darkBorder bg-paper dark:bg-darkCard hover:bg-sand dark:hover:bg-darkBorder text-sm font-medium transition-colors">
+            Edit
+          </button>
+          <button id="reader-delete-btn" type="button" class="px-3.5 py-1.5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950/60 text-sm font-medium transition-colors">
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <article class="rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder overflow-hidden shadow-sm">
+        <div id="reader-cover-wrap" class="w-full h-64 sm:h-80 overflow-hidden bg-sand dark:bg-darkBg">
+          <img id="reader-cover" src="" alt="Article cover" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-6 sm:p-10">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span id="reader-draft-badge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-terracotta/15 text-terracotta">Draft</span>
+            <span id="reader-pinned-badge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-sand dark:bg-darkBg text-espresso dark:text-darkCream">📌 Pinned</span>
+            <div id="reader-tags" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <h1 id="reader-title" class="font-serif text-3xl sm:text-4xl font-semibold text-espresso dark:text-darkCream leading-tight mb-4"></h1>
+
+          <div class="flex flex-wrap items-center gap-3 text-sm text-mutedInk dark:text-darkMuted pb-5 mb-5 border-b border-borderSand dark:border-darkBorder">
+            <span id="reader-author" class="font-medium text-espresso dark:text-darkCream">Ananya</span>
+            <span>·</span>
+            <span id="reader-date"></span>
+            <span>·</span>
+            <span id="reader-readtime"></span>
+          </div>
+
+          <!-- Optional Mood & Listening To Badges -->
+          <div id="reader-vibes-wrap" class="hidden flex-wrap items-center gap-2.5 mb-7">
+            <span id="reader-mood-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-xs font-medium text-espresso dark:text-darkCream"></span>
+            <span id="reader-music-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-sageSoft/70 dark:bg-sage/15 border border-sage/20 text-xs font-medium text-sage"></span>
+          </div>
+
+          <div id="reader-body" class="article-prose text-[1.03rem] text-espresso/90 dark:text-darkCream/90"></div>
+
+          <!-- Reader Engagement Bar (Heart / Like & Share) -->
+          <div class="mt-10 pt-6 border-t border-borderSand dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
+            <button id="reader-like-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl border border-borderSand dark:border-darkBorder bg-cream/70 dark:bg-darkBg hover:border-terracotta/50 text-sm font-medium text-espresso dark:text-darkCream transition-all">
+              <span id="reader-like-heart" class="text-base leading-none">🤍</span>
+              <span id="reader-like-count">0</span>
+              <span class="text-xs text-mutedInk dark:text-darkMuted">Likes</span>
+            </button>
+
+            <button id="reader-share-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl border border-borderSand dark:border-darkBorder bg-cream/70 dark:bg-darkBg hover:bg-sand dark:hover:bg-darkBorder text-sm font-medium text-espresso dark:text-darkCream transition-colors">
+              <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+              </svg>
+              <span>Share Link</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comments Section -->
+      <section id="comments-section" class="mt-8 rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-xl font-semibold text-espresso dark:text-darkCream">
+            Notes from Readers <span id="comments-count" class="text-sm font-sans font-normal text-mutedInk dark:text-darkMuted ml-1">(0)</span>
+          </h2>
+        </div>
+
+        <!-- Add Comment Form -->
+        <form id="comment-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="comment-name-input" type="text" placeholder="Your name" required="" class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+          </div>
+          <textarea id="comment-text-input" rows="3" placeholder="Leave a warm thought or reply..." required="" class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2 rounded-xl bg-espresso dark:bg-darkCream text-cream dark:text-espresso hover:opacity-90 text-sm font-semibold transition-opacity">
+              Post Comment
+            </button>
+          </div>
+        </form>
+
+        <!-- Comments List -->
+        <div id="comments-list" class="space-y-4 pt-2"></div>
+      </section>
+    </section>
+
+    <!-- ========== VIEW 3: POST EDITOR ========== -->
+    <section id="editor-view" class="max-w-3xl mx-auto hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <button id="editor-cancel-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-mutedInk dark:text-darkMuted hover:text-espresso dark:hover:text-darkCream transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Cancel
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="editor-mode-label" class="text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mr-1">New Note</span>
+          <button id="editor-draft-btn" type="button" class="px-4 py-2.5 rounded-xl border border-borderSand dark:border-darkBorder bg-paper dark:bg-darkCard hover:bg-sand dark:hover:bg-darkBorder text-espresso dark:text-darkCream text-sm font-medium transition-colors disabled:opacity-60">
+            Save Draft
+          </button>
+          <button id="editor-save-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-60">
+            <span id="editor-save-label">Publish</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 sm:p-8 shadow-sm space-y-6">
+        <!-- Title -->
+        <div>
+          <label for="editor-title" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Title</label>
+          <input id="editor-title" type="text" placeholder="Give your note a warm title..." class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder font-serif text-xl sm:text-2xl text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+
+        <!-- Tags & Excerpt -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="editor-tags" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Tags (comma-separated)</label>
+            <input id="editor-tags" type="text" placeholder="Sundays, Books, Photography" class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+          </div>
+          <div>
+            <label for="editor-excerpt" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Short Summary (optional)</label>
+            <input id="editor-excerpt" type="text" placeholder="A one-line teaser for the feed..." class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+          </div>
+        </div>
+
+        <!-- Mood, Listening To & Pin -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="editor-mood" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Mood (optional)</label>
+            <input id="editor-mood" type="text" placeholder="e.g. ☕ Slow Morning, 🌧️ Cozy Rain" class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+          </div>
+          <div>
+            <label for="editor-music" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Listening To (optional)</label>
+            <input id="editor-music" type="text" placeholder="e.g. Prateek Kuhad — Kasoor" class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+          <input id="editor-pinned" type="checkbox" class="w-4 h-4 rounded accent-[#C66B4F]">
+          <span class="text-sm text-espresso dark:text-darkCream font-medium">📌 Pin this note to the top of the blog</span>
+        </label>
+
+        <!-- Cover Image -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Cover Photo (optional)</label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="editor-cover-url" type="url" placeholder="Paste an image URL or upload from device..." class="flex-1 px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream placeholder:text-mutedInk/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+            <label class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-borderSand dark:border-darkBorder bg-sand/70 dark:bg-darkBg hover:bg-sand dark:hover:bg-darkBorder text-sm font-medium cursor-pointer transition-colors">
+              <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              <span>Upload Photo</span>
+              <input id="editor-cover-file" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+
+          <!-- Live Cover Preview -->
+          <div id="editor-cover-preview-wrap" class="mt-3 relative rounded-xl overflow-hidden border border-borderSand dark:border-darkBorder bg-sand dark:bg-darkBg hidden">
+            <img id="editor-cover-preview" src="" alt="Cover preview" class="w-full max-h-56 object-cover">
+            <button id="editor-cover-clear" type="button" title="Remove cover photo" class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-espresso/80 hover:bg-espresso text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rich Text Body -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-2">Your Note</label>
+
+          <!-- Formatting Toolbar -->
+          <div class="flex flex-wrap items-center gap-1 p-2 rounded-t-xl bg-sand/70 dark:bg-darkBg border border-b-0 border-borderSand dark:border-darkBorder">
+            <button type="button" data-cmd="bold" title="Bold" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-sm font-bold hover:bg-paper dark:hover:bg-darkCard transition-colors">B</button>
+            <button type="button" data-cmd="italic" title="Italic" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-sm italic font-serif hover:bg-paper dark:hover:bg-darkCard transition-colors">I</button>
+            <div class="w-px h-5 bg-borderSand dark:bg-darkBorder mx-1"></div>
+            <button type="button" data-block="H2" title="Heading 2" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-paper dark:hover:bg-darkCard transition-colors">H2</button>
+            <button type="button" data-block="H3" title="Heading 3" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-paper dark:hover:bg-darkCard transition-colors">H3</button>
+            <button type="button" data-cmd="insertUnorderedList" title="Bullet List" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-xs font-medium hover:bg-paper dark:hover:bg-darkCard transition-colors">• List</button>
+            <button type="button" data-block="BLOCKQUOTE" title="Quote" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-xs font-medium hover:bg-paper dark:hover:bg-darkCard transition-colors">“ Quote</button>
+            <button type="button" data-block="PRE" title="Code Block" class="toolbar-btn px-2.5 py-1.5 rounded-lg text-xs font-mono hover:bg-paper dark:hover:bg-darkCard transition-colors">&lt;/&gt;</button>
+            <div class="w-px h-5 bg-borderSand dark:bg-darkBorder mx-1"></div>
+            <button id="toolbar-link-btn" type="button" title="Insert Link" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-espresso dark:text-darkCream hover:bg-paper dark:hover:bg-darkCard transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+              </svg>
+              Link
+            </button>
+            <button id="toolbar-image-btn" type="button" title="Insert Inline Photo" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-terracotta hover:bg-paper dark:hover:bg-darkCard transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              Add Photo
+            </button>
+          </div>
+
+          <!-- ContentEditable Body -->
+          <div id="editor-content" contenteditable="true" data-placeholder="Write whatever's on your mind..." class="article-prose min-h-[280px] p-5 rounded-b-xl bg-cream/60 dark:bg-darkBg border border-borderSand dark:border-darkBorder text-base text-espresso dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-terracotta/25"></div>
+
+          <!-- Live Word Count & Auto-save Status -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-mutedInk dark:text-darkMuted px-1">
+            <span id="editor-word-count">0 words · 1 min read</span>
+            <span id="editor-autosave-status" class="text-sage">Ready to write</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-borderSand dark:border-darkBorder py-7 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-mutedInk dark:text-darkMuted">
+      <p class="font-serif text-sm text-espresso dark:text-darkCream">
+        Ananya <span class="italic text-terracotta">Writes</span>
+      </p>
+      <div class="flex items-center gap-3">
+        <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand/70 dark:bg-darkCard border border-borderSand dark:border-darkBorder text-[11px] font-medium">
+          <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          <span id="cloud-status-text">Firebase Connected</span>
+        </span>
+        <p>Made with warmth, coffee &amp; quiet afternoons.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== AUTHOR SIGN-IN MODAL ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-40 items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm hidden">
+    <div class="w-full max-w-sm rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 sm:p-7 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl font-semibold text-espresso dark:text-darkCream">Author Sign In</h2>
+        <button id="auth-modal-close" type="button" class="p-1.5 rounded-lg text-mutedInk hover:text-espresso dark:hover:text-darkCream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-sm text-mutedInk dark:text-darkMuted">
+        Sign in with Ananya's author email and password to write new notes, manage drafts, pin posts, or edit and delete articles.
+      </p>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="author-email-input" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1.5">Author Email</label>
+          <input id="author-email-input" type="email" autocomplete="email" placeholder="ananya@example.com" class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+        <div>
+          <label for="author-password-input" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1.5">Password</label>
+          <input id="author-password-input" type="password" autocomplete="current-password" placeholder="Enter your password..." class="w-full px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+        <p id="auth-error-msg" class="hidden text-xs font-medium text-red-600 dark:text-red-400">Incorrect email or password. Please try again.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="auth-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-mutedInk hover:text-espresso dark:hover:text-darkCream">Cancel</button>
+        <button id="auth-confirm-btn" type="button" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-60">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT ANANYA MODAL ==================== -->
+  <div id="about-modal" class="fixed inset-0 z-40 items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm hidden">
+    <div class="w-full max-w-md rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 sm:p-7 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl font-semibold text-espresso dark:text-darkCream">About Ananya</h2>
+        <button id="about-modal-close" type="button" class="p-1.5 rounded-lg text-mutedInk hover:text-espresso dark:hover:text-darkCream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- View Mode -->
+      <div id="about-view-mode" class="space-y-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-terracotta/15 text-terracotta font-serif text-2xl font-bold flex items-center justify-center shrink-0">
+            A
+          </div>
+          <div>
+            <p class="font-serif text-lg font-semibold text-espresso dark:text-darkCream">Ananya</p>
+            <p id="about-tagline-display" class="text-xs text-mutedInk dark:text-darkMuted">Coffee drinker, book hoarder &amp; sunset chaser</p>
+          </div>
+        </div>
+
+        <p id="about-bio-display" class="text-sm text-espresso/90 dark:text-darkCream/90 leading-relaxed">Hi! I'm Ananya. I started this little journal to collect quiet moments, favorite chapters, film photos, and playlists that feel like warm afternoons. Thanks for stopping by.</p>
+
+        <div id="about-links-display" class="flex flex-wrap gap-2 pt-1"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand dark:bg-darkBg text-espresso dark:text-darkCream hover:bg-terracotta/15 hover:text-terracotta transition-colors">Instagram ↗</a><a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand dark:bg-darkBg text-espresso dark:text-darkCream hover:bg-terracotta/15 hover:text-terracotta transition-colors">Spotify ↗</a></div>
+
+        <div id="about-author-edit-wrap" class="hidden pt-2 border-t border-borderSand dark:border-darkBorder flex items-center justify-between">
+          <button id="about-edit-toggle-btn" type="button" class="text-xs font-semibold text-terracotta hover:text-terracottaDark">
+            Edit Bio &amp; Links
+          </button>
+        </div>
+      </div>
+
+      <!-- Author Edit Mode -->
+      <div id="about-edit-mode" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1">Tagline</label>
+          <input id="about-tagline-input" type="text" class="w-full px-3.5 py-2 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1">Bio</label>
+          <textarea id="about-bio-input" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1">Instagram URL</label>
+            <input id="about-ig-input" type="url" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1">Spotify URL</label>
+            <input id="about-spotify-input" type="url" placeholder="https://open.spotify.com/..." class="w-full px-3 py-2 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-xs">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="about-edit-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-mutedInk">Cancel</button>
+          <button id="about-edit-save-btn" type="button" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold">Save Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSERT LINK MODAL ==================== -->
+  <div id="link-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-semibold text-espresso dark:text-darkCream">Insert Link</h3>
+        <button id="link-modal-close" type="button" class="p-1.5 rounded-lg text-mutedInk hover:text-espresso dark:hover:text-darkCream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="link-text-input" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1.5">Link Text</label>
+          <input id="link-text-input" type="text" placeholder="e.g. My Sunday Playlist" class="w-full px-3.5 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+        <div>
+          <label for="link-url-input" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1.5">URL</label>
+          <input id="link-url-input" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="link-modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-mutedInk">Cancel</button>
+        <button id="link-modal-insert" type="button" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold">Insert Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INLINE IMAGE MODAL ==================== -->
+  <div id="image-modal" class="fixed inset-0 z-40 items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm hidden">
+    <div class="w-full max-w-md rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-semibold text-espresso dark:text-darkCream">Insert Photo</h3>
+        <button id="image-modal-close" type="button" class="p-1.5 rounded-lg text-mutedInk hover:text-espresso dark:hover:text-darkCream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="inline-img-url" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk dark:text-darkMuted mb-1.5">Image URL</label>
+          <input id="inline-img-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-borderSand dark:border-darkBorder text-sm text-espresso dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-mutedInk">
+          <div class="h-px flex-1 bg-borderSand dark:bg-darkBorder"></div>
+          <span>or</span>
+          <div class="h-px flex-1 bg-borderSand dark:bg-darkBorder"></div>
+        </div>
+
+        <label class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-dashed border-terracotta/50 bg-terracotta/5 hover:bg-terracotta/10 text-sm font-medium text-terracotta cursor-pointer transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+          </svg>
+          <span>Choose Photo from Device</span>
+          <input id="inline-img-file" type="file" accept="image/*" class="hidden">
+        </label>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="image-modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-mutedInk">Cancel</button>
+        <button id="image-modal-insert" type="button" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold">Insert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="delete-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder p-6 shadow-xl space-y-4">
+      <h3 class="font-serif text-xl font-semibold text-espresso dark:text-darkCream">Delete this note?</h3>
+      <p class="text-sm text-mutedInk dark:text-darkMuted">This note will be permanently removed from Ananya Writes. This can't be undone.</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="delete-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-mutedInk hover:text-espresso dark:hover:text-darkCream">Keep it</button>
+        <button id="delete-confirm-btn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">Delete Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DIDLI DIDLI WHOOSHH EASTER EGG OVERLAY ==================== -->
+  <div id="whoosh-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-cream/85 dark:bg-darkBg/85 backdrop-blur-md cursor-pointer select-none overflow-hidden">
+    <div id="whoosh-confetti" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <div id="whoosh-stage" class="relative flex flex-col items-center justify-center text-center px-6">
+      <div class="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
+        <span id="whoosh-word-1" class="opacity-0 inline-block font-serif text-4xl sm:text-6xl font-bold text-espresso dark:text-darkCream">Didli</span>
+        <span id="whoosh-word-2" class="opacity-0 inline-block font-serif text-4xl sm:text-6xl font-bold text-sage">Didli</span>
+        <span id="whoosh-word-3" class="opacity-0 inline-block font-serif italic text-5xl sm:text-7xl font-bold text-terracotta">Whooshh!</span>
+      </div>
+
+      <!-- Animated Wind Swoosh SVG -->
+      <svg id="whoosh-svg" class="w-72 sm:w-96 h-12 mt-2 text-terracotta" viewBox="0 0 360 48" fill="none">
+        <path d="M12 30 C 90 30, 175 10, 290 14 C 325 15, 345 24, 326 33 C 314 39, 295 32, 304 22" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
+        <path d="M55 40 C 135 40, 200 28, 275 30" stroke="#6C8773" stroke-width="2.5" stroke-linecap="round"></path>
+      </svg>
+
+      <p id="whoosh-caption" class="opacity-0 mt-3 text-sm sm:text-base font-medium text-mutedInk dark:text-darkMuted">
+        Note published! ✨ <span class="text-xs opacity-70">(tap anywhere)</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 items-center gap-2 px-4 py-3 rounded-2xl bg-espresso dark:bg-darkCream text-cream dark:text-espresso text-sm font-medium shadow-lg hidden">
+    <span id="toast-message">Welcome back, Ananya!</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      where,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // ==================== YOUR FIREBASE CONFIG ====================
+    // Connected to your personal Firebase project (ananya-writes)
+    const MY_FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyB5GuvYHVvidoy8Ok2DtGnG_psIWVoCXPM',
+      authDomain: 'ananya-writes.firebaseapp.com',
+      projectId: 'ananya-writes',
+      storageBucket: 'ananya-writes.firebasestorage.app',
+      messagingSenderId: '23981125507',
+      appId: '1:23981125507:web:43587c0d6599f3e36510b6',
+      measurementId: 'G-Z00Q4WCFB1',
+    };
+
+    // ==================== STARTER POSTS ====================
+    const STARTER_POSTS = [
+      {
+        id: 'starter-1',
+        title: 'Slow Sundays, Iced Coffee & Playlists',
+        tags: ['Sundays', 'Coffee', 'Life'],
+        excerpt: 'Why I stopped trying to make weekends productive and started treating Sunday mornings like a tiny vacation.',
+        coverImage: '',
+        authorName: 'Ananya',
+        status: 'published',
+        pinned: true,
+        mood: '☕ Slow Morning',
+        listeningTo: 'Prateek Kuhad — Kasoor',
+        likes: 12,
+        comments: [
+          {
+            id: 'c-1',
+            author: 'Riya',
+            text: 'Needed this reminder today! Going to make myself an iced coffee right now.',
+            createdAt: Date.now() - 1000 * 60 * 60 * 24 * 4,
+          },
+        ],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 6,
+        updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 6,
+        content: `
+          <p>For the longest time, Sunday mornings felt like a countdown to Monday. I'd wake up with a mental checklist of laundry, emails, and ten things I meant to finish on Friday.</p>
+          <h2>The Two-Hour Rule</h2>
+          <p>Lately I've been protecting the first two hours of Sunday like they're sacred. No alarms, a tall glass of iced coffee with a splash of oat milk, and whatever acoustic playlist feels right for the weather.</p>
+          <blockquote>Rest isn't something you earn after clearing your to-do list — it's what makes the rest of the week feel human.</blockquote>
+          <p>If you've been feeling a little stretched thin lately, try leaving one morning completely unscheduled. Open a window, put on a good album, and let the day arrive slowly.</p>
+        `,
+      },
+      {
+        id: 'starter-2',
+        title: "A Few Books I Couldn't Put Down Lately",
+        tags: ['Books', 'Notes'],
+        excerpt: 'Three comforting, slightly bittersweet reads that kept me up way past midnight this month.',
+        coverImage: '',
+        authorName: 'Ananya',
+        status: 'published',
+        pinned: false,
+        mood: '📖 Cozy Read',
+        listeningTo: 'Lo-fi Rainy Café',
+        likes: 8,
+        comments: [],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 14,
+        updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 14,
+        content: `
+          <p>I went through a mild reading slump earlier this year, and the only thing that broke it was giving myself permission to read purely for joy instead of picking "impressive" books.</p>
+          <h3>What stayed on my nightstand</h3>
+          <ul>
+            <li><strong>Days at the Morisaki Bookshop</strong> — Quiet, warm, and full of secondhand bookshop charm.</li>
+            <li><strong>Before the Coffee Gets Cold</strong> — A gentle reminder to say the things we keep putting off.</li>
+            <li><strong>Tiny Beautiful Things</strong> — Honest, deeply empathetic letters you can open to any page.</li>
+          </ul>
+          <p>Always looking for more cozy recommendations — especially anything set in a small town, a café, or a rainy season.</p>
+        `,
+      },
+      {
+        id: 'starter-3',
+        title: 'Golden Hour Walks & Film Camera Notes',
+        tags: ['Photography', 'Walks'],
+        excerpt: 'Learning to slow down and take fewer photos — and why slightly blurry frames often hold the best memories.',
+        coverImage: '',
+        authorName: 'Ananya',
+        status: 'published',
+        pinned: false,
+        mood: '🌅 Golden Hour',
+        listeningTo: 'The Local Train — Aaoge Tum Kabhi',
+        likes: 15,
+        comments: [],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 25,
+        updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 25,
+        content: `
+          <p>Phone cameras are incredible, but they also make it way too easy to take forty identical shots of a sunset and never actually look at the sky.</p>
+          <h2>Chasing 5:30 PM Light</h2>
+          <p>When you only have 36 frames on a roll, you start noticing little details first: long shadows on warm brick walls, tea steam catching the late afternoon sun, and friends laughing mid-sentence.</p>
+          <p>Half of my favorite frames from this year are slightly out of focus, and honestly, I wouldn't trade them for anything.</p>
+        `,
+      },
+    ];
+
+    // ==================== APP STATE ====================
+    let allPosts = [...STARTER_POSTS];
+    let activeTag = 'All';
+    let feedTab = 'published'; // 'published' | 'drafts'
+    let searchQuery = '';
+    let isAuthorSignedIn = false;
+    let authorDisplayName = 'Ananya';
+    let currentReaderPostId = null;
+    let editingPostId = null;
+    let savedEditorRange = null;
+    let autosavedWork = null;
+    let autosaveTimer = null;
+    const likedPostIds = new Set();
+
+    let aboutProfile = {
+      tagline: 'Coffee drinker, book hoarder & sunset chaser',
+      bio: "Hi! I'm Ananya. I started this little journal to collect quiet moments, favorite chapters, film photos, and playlists that feel like warm afternoons. Thanks for stopping by.",
+      instagram: 'https://instagram.com',
+      spotify: 'https://open.spotify.com',
+    };
+
+    // Cloud storage state
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let postsCollectionRef = null;
+    let profileDocRef = null;
+    let unsubscribePosts = null;
+    let useCloudStorage = false;
+    let hasSeededCloud = false;
+
+    // ==================== DOM ELEMENTS ====================
+    const brandHomeBtn = document.getElementById('brand-home-btn');
+    const navAboutBtn = document.getElementById('nav-about-btn');
+    const bannerAboutBtn = document.getElementById('banner-about-btn');
+    const themeToggle = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const navWriteBtn = document.getElementById('nav-write-btn');
+    const navAuthBtn = document.getElementById('nav-auth-btn');
+
+    const feedView = document.getElementById('feed-view');
+    const readerView = document.getElementById('reader-view');
+    const editorView = document.getElementById('editor-view');
+
+    const authorFeedTabs = document.getElementById('author-feed-tabs');
+    const tabPublishedBtn = document.getElementById('tab-published-btn');
+    const tabDraftsBtn = document.getElementById('tab-drafts-btn');
+    const draftsCountBadge = document.getElementById('drafts-count-badge');
+
+    const tagFilterBar = document.getElementById('tag-filter-bar');
+    const searchInput = document.getElementById('search-input');
+    const postsGrid = document.getElementById('posts-grid');
+    const emptyState = document.getElementById('empty-state');
+
+    const readerBackBtn = document.getElementById('reader-back-btn');
+    const readerAuthorActions = document.getElementById('reader-author-actions');
+    const readerPinBtn = document.getElementById('reader-pin-btn');
+    const readerEditBtn = document.getElementById('reader-edit-btn');
+    const readerDeleteBtn = document.getElementById('reader-delete-btn');
+    const readerCover = document.getElementById('reader-cover');
+    const readerDraftBadge = document.getElementById('reader-draft-badge');
+    const readerPinnedBadge = document.getElementById('reader-pinned-badge');
+    const readerTags = document.getElementById('reader-tags');
+    const readerTitle = document.getElementById('reader-title');
+    const readerAuthor = document.getElementById('reader-author');
+    const readerDate = document.getElementById('reader-date');
+    const readerReadtime = document.getElementById('reader-readtime');
+    const readerVibesWrap = document.getElementById('reader-vibes-wrap');
+    const readerMoodPill = document.getElementById('reader-mood-pill');
+    const readerMusicPill = document.getElementById('reader-music-pill');
+    const readerBody = document.getElementById('reader-body');
+    const readerLikeBtn = document.getElementById('reader-like-btn');
+    const readerLikeHeart = document.getElementById('reader-like-heart');
+    const readerLikeCount = document.getElementById('reader-like-count');
+    const readerShareBtn = document.getElementById('reader-share-btn');
+    const commentsCount = document.getElementById('comments-count');
+    const commentForm = document.getElementById('comment-form');
+    const commentNameInput = document.getElementById('comment-name-input');
+    const commentTextInput = document.getElementById('comment-text-input');
+    const commentsList = document.getElementById('comments-list');
+
+    const editorCancelBtn = document.getElementById('editor-cancel-btn');
+    const editorModeLabel = document.getElementById('editor-mode-label');
+    const editorDraftBtn = document.getElementById('editor-draft-btn');
+    const editorSaveBtn = document.getElementById('editor-save-btn');
+    const editorSaveLabel = document.getElementById('editor-save-label');
+    const editorTitle = document.getElementById('editor-title');
+    const editorTags = document.getElementById('editor-tags');
+    const editorExcerpt = document.getElementById('editor-excerpt');
+    const editorMood = document.getElementById('editor-mood');
+    const editorMusic = document.getElementById('editor-music');
+    const editorPinned = document.getElementById('editor-pinned');
+    const editorCoverUrl = document.getElementById('editor-cover-url');
+    const editorCoverFile = document.getElementById('editor-cover-file');
+    const editorCoverPreviewWrap = document.getElementById('editor-cover-preview-wrap');
+    const editorCoverPreview = document.getElementById('editor-cover-preview');
+    const editorCoverClear = document.getElementById('editor-cover-clear');
+    const editorContent = document.getElementById('editor-content');
+    const editorWordCount = document.getElementById('editor-word-count');
+    const editorAutosaveStatus = document.getElementById('editor-autosave-status');
+    const toolbarLinkBtn = document.getElementById('toolbar-link-btn');
+    const toolbarImageBtn = document.getElementById('toolbar-image-btn');
+
+    const authModal = document.getElementById('auth-modal');
+    const authModalClose = document.getElementById('auth-modal-close');
+    const authCancelBtn = document.getElementById('auth-cancel-btn');
+    const authConfirmBtn = document.getElementById('auth-confirm-btn');
+    const authorEmailInput = document.getElementById('author-email-input');
+    const authorPasswordInput = document.getElementById('author-password-input');
+    const authErrorMsg = document.getElementById('auth-error-msg');
+
+    const aboutModal = document.getElementById('about-modal');
+    const aboutModalClose = document.getElementById('about-modal-close');
+    const aboutViewMode = document.getElementById('about-view-mode');
+    const aboutEditMode = document.getElementById('about-edit-mode');
+    const aboutTaglineDisplay = document.getElementById('about-tagline-display');
+    const aboutBioDisplay = document.getElementById('about-bio-display');
+    const aboutLinksDisplay = document.getElementById('about-links-display');
+    const aboutAuthorEditWrap = document.getElementById('about-author-edit-wrap');
+    const aboutEditToggleBtn = document.getElementById('about-edit-toggle-btn');
+    const aboutTaglineInput = document.getElementById('about-tagline-input');
+    const aboutBioInput = document.getElementById('about-bio-input');
+    const aboutIgInput = document.getElementById('about-ig-input');
+    const aboutSpotifyInput = document.getElementById('about-spotify-input');
+    const aboutEditCancelBtn = document.getElementById('about-edit-cancel-btn');
+    const aboutEditSaveBtn = document.getElementById('about-edit-save-btn');
+
+    const linkModal = document.getElementById('link-modal');
+    const linkModalClose = document.getElementById('link-modal-close');
+    const linkModalCancel = document.getElementById('link-modal-cancel');
+    const linkModalInsert = document.getElementById('link-modal-insert');
+    const linkTextInput = document.getElementById('link-text-input');
+    const linkUrlInput = document.getElementById('link-url-input');
+
+    const imageModal = document.getElementById('image-modal');
+    const imageModalClose = document.getElementById('image-modal-close');
+    const imageModalCancel = document.getElementById('image-modal-cancel');
+    const imageModalInsert = document.getElementById('image-modal-insert');
+    const inlineImgUrl = document.getElementById('inline-img-url');
+    const inlineImgFile = document.getElementById('inline-img-file');
+
+    const deleteModal = document.getElementById('delete-modal');
+    const deleteCancelBtn = document.getElementById('delete-cancel-btn');
+    const deleteConfirmBtn = document.getElementById('delete-confirm-btn');
+
+    const toastEl = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    const cloudStatusDot = document.getElementById('cloud-status-dot');
+    const cloudStatusText = document.getElementById('cloud-status-text');
+    let toastTimer;
+
+    // Easter Egg elements
+    const whooshOverlay = document.getElementById('whoosh-overlay');
+    const whooshStage = document.getElementById('whoosh-stage');
+    const whooshConfetti = document.getElementById('whoosh-confetti');
+    const whooshWord1 = document.getElementById('whoosh-word-1');
+    const whooshWord2 = document.getElementById('whoosh-word-2');
+    const whooshWord3 = document.getElementById('whoosh-word-3');
+    const whooshSvg = document.getElementById('whoosh-svg');
+    const whooshCaption = document.getElementById('whoosh-caption');
+    let whooshExitTimer;
+    let whooshHideTimer;
+    let audioCtx = null;
+
+    // ==================== UTILITY HELPERS ====================
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function formatDate(ts) {
+      try {
+        return new Date(ts || Date.now()).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function estimateReadTime(html) {
+      const words = stripHtml(html).trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      return `${mins} min read`;
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copied! Ready to share.');
+      } catch {
+        showToast('Could not copy link.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Warm, editorial SVG fallback cover when no image is provided
+    function getFallbackCover(title = 'Ananya Writes') {
+      const palettes = [
+        ['#F3E5D8', '#C66B4F', '#6C8773'],
+        ['#EAEFE9', '#6C8773', '#C66B4F'],
+        ['#F5E9DF', '#B87352', '#8B9A82'],
+        ['#EFE6DC', '#9E624D', '#6C8773'],
+      ];
+      let hash = 0;
+      for (let i = 0; i < title.length; i++) hash = title.charCodeAt(i) + ((hash << 5) - hash);
+      const [bg, accent1, accent2] = palettes[Math.abs(hash) % palettes.length];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+          <rect width="800" height="450" fill="${bg}"/>
+          <circle cx="670" cy="95" r="140" fill="${accent1}" opacity="0.16"/>
+          <circle cx="140" cy="370" r="165" fill="${accent2}" opacity="0.18"/>
+          <path d="M120 265 Q 310 185, 500 245 T 730 205" stroke="${accent1}" stroke-width="2.5" fill="none" opacity="0.35"/>
+          <text x="50%" y="52%" text-anchor="middle" fill="${accent1}" font-family="Georgia, serif" font-style="italic" font-size="30" opacity="0.72">Ananya Writes</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    // Compress uploaded images client-side so they stay lightweight
+    function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read failed'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image'));
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== DIDLI DIDLI WHOOSHH EASTER EGG + SOUND ====================
+    function unlockAudioContext() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (err) {
+        console.warn('Web Audio unavailable:', err);
+      }
+    }
+
+    function playWhooshSound() {
+      try {
+        unlockAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.35, now);
+        master.connect(audioCtx.destination);
+
+        // Warm marimba-like plucked note helper
+        const playPluck = (freq, startOffset, duration = 0.22, volume = 0.45) => {
+          const t = now + startOffset;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, t);
+
+          const overtoneGain = audioCtx.createGain();
+          overtoneGain.gain.setValueAtTime(0.14, t);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.001, t + duration * 0.6);
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(volume, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(master);
+
+          osc.start(t);
+          overtone.start(t);
+          osc.stop(t + duration + 0.02);
+          overtone.stop(t + duration + 0.02);
+        };
+
+        // 1. "Did-li" #1 (0.10s)
+        playPluck(523.25, 0.10, 0.18, 0.42);
+        playPluck(659.25, 0.19, 0.22, 0.46);
+
+        // 2. "Did-li" #2 (0.42s)
+        playPluck(659.25, 0.42, 0.18, 0.44);
+        playPluck(783.99, 0.51, 0.24, 0.50);
+
+        // 3. "Whooshh!" (0.70s) — airy bandpass-filtered wind sweep
+        const whooshStart = now + 0.70;
+        const whooshDur = 0.72;
+        const bufferSize = Math.floor(audioCtx.sampleRate * whooshDur);
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(2.2, whooshStart);
+        filter.frequency.setValueAtTime(260, whooshStart);
+        filter.frequency.exponentialRampToValueAtTime(2200, whooshStart + 0.28);
+        filter.frequency.exponentialRampToValueAtTime(520, whooshStart + whooshDur);
+
+        const whooshGain = audioCtx.createGain();
+        whooshGain.gain.setValueAtTime(0.001, whooshStart);
+        whooshGain.gain.linearRampToValueAtTime(0.55, whooshStart + 0.20);
+        whooshGain.gain.exponentialRampToValueAtTime(0.001, whooshStart + whooshDur);
+
+        noise.connect(filter);
+        filter.connect(whooshGain);
+        whooshGain.connect(master);
+        noise.start(whooshStart);
+        noise.stop(whooshStart + whooshDur + 0.02);
+
+        // 4. Sparkle arpeggio layered with the confetti burst
+        playPluck(1046.5, 0.80, 0.38, 0.28);
+        playPluck(1318.5, 0.88, 0.42, 0.24);
+        playPluck(1567.98, 0.96, 0.48, 0.22);
+        playPluck(2093.0, 1.05, 0.55, 0.18);
+      } catch (err) {
+        console.warn('Could not play whoosh sound:', err);
+      }
+    }
+
+    function dismissWhooshEasterEgg() {
+      clearTimeout(whooshExitTimer);
+      clearTimeout(whooshHideTimer);
+      whooshOverlay.classList.add('hidden');
+      whooshOverlay.classList.remove('flex');
+      whooshStage.classList.remove('anim-stage-exit');
+      whooshConfetti.innerHTML = '';
+    }
+
+    function triggerWhooshEasterEgg() {
+      clearTimeout(whooshExitTimer);
+      clearTimeout(whooshHideTimer);
+
+      // Reset classes
+      whooshStage.classList.remove('anim-stage-exit');
+      whooshWord1.classList.remove('anim-didli-1');
+      whooshWord2.classList.remove('anim-didli-2');
+      whooshWord3.classList.remove('anim-whoosh-word');
+      whooshCaption.classList.remove('anim-whoosh-caption');
+      const svgPaths = whooshSvg.querySelectorAll('path');
+      svgPaths.forEach((p) => p.classList.remove('anim-swoosh-path'));
+
+      // Build warm confetti burst
+      whooshConfetti.innerHTML = '';
+      const colors = ['#C66B4F', '#6C8773', '#E3A857', '#D98A6C', '#8DA693', '#B5654B'];
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'confetti-piece';
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
+        const dist = 120 + Math.random() * 210;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 20;
+        const size = 6 + Math.random() * 8;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${i % 3 === 0 ? size * 0.55 : size}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.setProperty('--tx', `${tx}px`);
+        dot.style.setProperty('--ty', `${ty}px`);
+        dot.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
+        dot.style.setProperty('--dur', `${(0.85 + Math.random() * 0.45).toFixed(2)}s`);
+        dot.style.setProperty('--delay', `${(0.72 + Math.random() * 0.18).toFixed(2)}s`);
+        whooshConfetti.appendChild(dot);
+      }
+
+      whooshOverlay.classList.remove('hidden');
+      whooshOverlay.classList.add('flex');
+
+      // Force reflow to restart CSS animations reliably
+      void whooshStage.offsetWidth;
+
+      whooshWord1.classList.add('anim-didli-1');
+      whooshWord2.classList.add('anim-didli-2');
+      whooshWord3.classList.add('anim-whoosh-word');
+      whooshCaption.classList.add('anim-whoosh-caption');
+      svgPaths.forEach((p) => p.classList.add('anim-swoosh-path'));
+
+      playWhooshSound();
+
+      whooshExitTimer = setTimeout(() => {
+        whooshStage.classList.add('anim-stage-exit');
+      }, 2400);
+
+      whooshHideTimer = setTimeout(() => {
+        dismissWhooshEasterEgg();
+      }, 3000);
+    }
+
+    whooshOverlay.addEventListener('click', dismissWhooshEasterEgg);
+
+    // ==================== THEME TOGGLE ====================
+    function syncThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncThemeIcons();
+    });
+
+    // ==================== VIEW SWITCHING ====================
+    function showView(viewName) {
+      feedView.classList.toggle('hidden', viewName !== 'feed');
+      readerView.classList.toggle('hidden', viewName !== 'reader');
+      editorView.classList.toggle('hidden', viewName !== 'editor');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncAuthUI() {
+      if (isAuthorSignedIn) {
+        navWriteBtn.classList.remove('hidden');
+        navWriteBtn.classList.add('inline-flex');
+        navAuthBtn.textContent = `Hi, ${authorDisplayName} (Sign Out)`;
+        authorFeedTabs.classList.remove('hidden');
+        authorFeedTabs.classList.add('flex');
+      } else {
+        navWriteBtn.classList.add('hidden');
+        navWriteBtn.classList.remove('inline-flex');
+        navAuthBtn.textContent = 'Author Sign In';
+        authorFeedTabs.classList.add('hidden');
+        authorFeedTabs.classList.remove('flex');
+        feedTab = 'published';
+      }
+
+      updateFeedTabStyles();
+
+      if (currentReaderPostId && !readerView.classList.contains('hidden')) {
+        readerAuthorActions.classList.toggle('hidden', !isAuthorSignedIn);
+        readerAuthorActions.classList.toggle('flex', isAuthorSignedIn);
+        const currentPost = allPosts.find((p) => p.id === currentReaderPostId);
+        if (currentPost) renderComments(currentPost);
+      }
+    }
+
+    function updateFeedTabStyles() {
+      const draftsCount = allPosts.filter((p) => p.status === 'draft').length;
+      draftsCountBadge.textContent = String(draftsCount);
+
+      if (feedTab === 'published') {
+        tabPublishedBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-semibold bg-espresso text-cream dark:bg-darkCream dark:text-espresso transition-colors';
+        tabDraftsBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-medium text-mutedInk dark:text-darkMuted hover:bg-sand dark:hover:bg-darkCard transition-colors';
+      } else {
+        tabDraftsBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-semibold bg-espresso text-cream dark:bg-darkCream dark:text-espresso transition-colors';
+        tabPublishedBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-medium text-mutedInk dark:text-darkMuted hover:bg-sand dark:hover:bg-darkCard transition-colors';
+      }
+    }
+
+    // ==================== RENDER FEED & TAGS ====================
+    function getVisiblePostsForCurrentTab() {
+      if (isAuthorSignedIn && feedTab === 'drafts') {
+        return allPosts.filter((p) => p.status === 'draft');
+      }
+      return allPosts.filter((p) => p.status !== 'draft');
+    }
+
+    function renderTagFilters() {
+      updateFeedTabStyles();
+      const visiblePosts = getVisiblePostsForCurrentTab();
+      const tagSet = new Set(['All']);
+      visiblePosts.forEach((p) => {
+        (p.tags || []).forEach((t) => {
+          if (t && t.trim()) tagSet.add(t.trim());
+        });
+      });
+
+      if (!tagSet.has(activeTag)) activeTag = 'All';
+
+      tagFilterBar.innerHTML = '';
+      tagSet.forEach((tag) => {
+        const isActive = tag === activeTag;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = tag;
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-espresso text-cream dark:bg-darkCream dark:text-espresso transition-colors'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder text-mutedInk dark:text-darkMuted hover:border-terracotta/50 hover:text-espresso dark:hover:text-darkCream transition-colors';
+        btn.addEventListener('click', () => {
+          activeTag = tag;
+          renderTagFilters();
+          renderFeed();
+        });
+        tagFilterBar.appendChild(btn);
+      });
+    }
+
+    function renderFeed() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = getVisiblePostsForCurrentTab()
+        .slice()
+        .sort((a, b) => {
+          // Pinned posts always appear first
+          const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+          if (pinDiff !== 0) return pinDiff;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        })
+        .filter((post) => {
+          const matchesTag =
+            activeTag === 'All' || (post.tags || []).some((t) => t.toLowerCase() === activeTag.toLowerCase());
+          const matchesSearch =
+            !q ||
+            (post.title || '').toLowerCase().includes(q) ||
+            (post.excerpt || '').toLowerCase().includes(q) ||
+            stripHtml(post.content || '').toLowerCase().includes(q) ||
+            (post.tags || []).some((t) => t.toLowerCase().includes(q));
+          return matchesTag && matchesSearch;
+        });
+
+      postsGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((post) => {
+        const card = document.createElement('article');
+        card.className =
+          'group cursor-pointer rounded-3xl bg-paper dark:bg-darkCard border border-borderSand dark:border-darkBorder overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col';
+
+        const coverSrc = post.coverImage && post.coverImage.trim() ? post.coverImage : getFallbackCover(post.title);
+        const tagsHtml = (post.tags || [])
+          .slice(0, 3)
+          .map(
+            (t) =>
+              `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sand dark:bg-darkBg text-mutedInk dark:text-darkMuted">${escapeHtml(t)}</span>`
+          )
+          .join('');
+
+        const pinnedPill = post.pinned
+          ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-paper/90 dark:bg-darkCard/90 backdrop-blur-sm text-espresso dark:text-darkCream shadow-sm">📌 Pinned</span>`
+          : '';
+        const draftPill =
+          post.status === 'draft'
+            ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-terracotta text-white shadow-sm">Draft</span>`
+            : '';
+        const moodLine = post.mood
+          ? `<p class="text-[11px] font-medium text-terracotta mb-2">${escapeHtml(post.mood)}</p>`
+          : '';
+        const likesCount = Number(post.likes || 0);
+        const commentsLen = (post.comments || []).length;
+
+        card.innerHTML = `
+          <div class="relative h-48 w-full overflow-hidden bg-sand dark:bg-darkBg">
+            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+            ${pinnedPill}
+            ${draftPill}
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap gap-1.5 mb-2.5">${tagsHtml}</div>
+            ${moodLine}
+            <h2 class="font-serif text-xl font-semibold text-espresso dark:text-darkCream group-hover:text-terracotta transition-colors leading-snug mb-2">
+              ${escapeHtml(post.title)}
+            </h2>
+            <p class="text-sm text-mutedInk dark:text-darkMuted leading-relaxed line-clamp-3 mb-5 flex-1">
+              ${escapeHtml(post.excerpt || stripHtml(post.content).slice(0, 130))}
+            </p>
+            <div class="flex items-center justify-between text-xs text-mutedInk dark:text-darkMuted pt-3 border-t border-borderSand/70 dark:border-darkBorder">
+              <span>${formatDate(post.createdAt)} · ${estimateReadTime(post.content)}</span>
+              <span class="inline-flex items-center gap-2.5">
+                <span>❤️ ${likesCount}</span>
+                <span>💬 ${commentsLen}</span>
+              </span>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector('img');
+        imgEl.addEventListener('error', () => {
+          imgEl.src = getFallbackCover(post.title);
+        });
+
+        card.addEventListener('click', () => openReader(post.id));
+        postsGrid.appendChild(card);
+      });
+    }
+
+    // ==================== ARTICLE READER, LIKES & COMMENTS ====================
+    function renderComments(post) {
+      const comments = post.comments || [];
+      commentsCount.textContent = `(${comments.length})`;
+      commentsList.innerHTML = '';
+
+      if (comments.length === 0) {
+        commentsList.innerHTML =
+          '<p class="text-sm text-mutedInk dark:text-darkMuted italic">No comments yet — be the first to leave a note!</p>';
+        return;
+      }
+
+      comments
+        .slice()
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .forEach((c) => {
+          const item = document.createElement('div');
+          item.className = 'p-4 rounded-2xl bg-cream/70 dark:bg-darkBg border border-borderSand/80 dark:border-darkBorder space-y-1.5';
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-espresso dark:text-darkCream">${escapeHtml(c.author || 'Reader')}</span>
+                <span class="text-xs text-mutedInk dark:text-darkMuted">${formatDate(c.createdAt)}</span>
+              </div>
+              ${
+                isAuthorSignedIn
+                  ? `<button type="button" data-comment-id="${escapeHtml(c.id)}" class="delete-comment-btn text-xs font-medium text-red-600 dark:text-red-400 hover:underline">Remove</button>`
+                  : ''
+              }
+            </div>
+            <p class="text-sm text-espresso/90 dark:text-darkCream/90 leading-relaxed">${escapeHtml(c.text)}</p>
+          `;
+          commentsList.appendChild(item);
+        });
+
+      commentsList.querySelectorAll('.delete-comment-btn').forEach((btn) => {
+        btn.addEventListener('click', () => deleteComment(post.id, btn.getAttribute('data-comment-id')));
+      });
+    }
+
+    function openReader(postId) {
+      const post = allPosts.find((p) => p.id === postId);
+      if (!post) {
+        showView('feed');
+        return;
+      }
+
+      currentReaderPostId = post.id;
+      readerTitle.textContent = post.title || 'Untitled Note';
+      readerAuthor.textContent = post.authorName || 'Ananya';
+      readerDate.textContent = formatDate(post.createdAt);
+      readerReadtime.textContent = estimateReadTime(post.content);
+
+      readerDraftBadge.classList.toggle('hidden', post.status !== 'draft');
+      readerPinnedBadge.classList.toggle('hidden', !post.pinned);
+      readerPinBtn.textContent = post.pinned ? 'Unpin' : 'Pin';
+
+      const coverSrc = post.coverImage && post.coverImage.trim() ? post.coverImage : getFallbackCover(post.title);
+      readerCover.src = coverSrc;
+      readerCover.onerror = () => {
+        readerCover.src = getFallbackCover(post.title);
+      };
+
+      readerTags.innerHTML = (post.tags || [])
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-full text-xs font-medium bg-sageSoft dark:bg-sage/20 text-sage">${escapeHtml(t)}</span>`
+        )
+        .join('');
+
+      // Mood & Listening To badges
+      const hasMood = Boolean(post.mood && post.mood.trim());
+      const hasMusic = Boolean(post.listeningTo && post.listeningTo.trim());
+      readerVibesWrap.classList.toggle('hidden', !hasMood && !hasMusic);
+      readerVibesWrap.classList.toggle('flex', hasMood || hasMusic);
+
+      readerMoodPill.classList.toggle('hidden', !hasMood);
+      if (hasMood) readerMoodPill.textContent = post.mood.trim();
+
+      readerMusicPill.classList.toggle('hidden', !hasMusic);
+      if (hasMusic) readerMusicPill.textContent = `🎵 Listening to: ${post.listeningTo.trim()}`;
+
+      readerBody.innerHTML = post.content || '';
+      readerAuthorActions.classList.toggle('hidden', !isAuthorSignedIn);
+      readerAuthorActions.classList.toggle('flex', isAuthorSignedIn);
+
+      // Like button state
+      const isLiked = likedPostIds.has(post.id);
+      readerLikeHeart.textContent = isLiked ? '❤️' : '🤍';
+      readerLikeCount.textContent = String(Number(post.likes || 0));
+
+      renderComments(post);
+      showView('reader');
+    }
+
+    async function toggleLikeCurrentPost() {
+      const post = allPosts.find((p) => p.id === currentReaderPostId);
+      if (!post) return;
+
+      const alreadyLiked = likedPostIds.has(post.id);
+      if (alreadyLiked) {
+        likedPostIds.delete(post.id);
+        post.likes = Math.max(0, Number(post.likes || 0) - 1);
+      } else {
+        likedPostIds.add(post.id);
+        post.likes = Number(post.likes || 0) + 1;
+      }
+
+      readerLikeHeart.textContent = likedPostIds.has(post.id) ? '❤️' : '🤍';
+      readerLikeCount.textContent = String(post.likes);
+      renderFeed();
+
+      if (useCloudStorage && postsCollectionRef) {
+        try {
+          await updateDoc(doc(postsCollectionRef, post.id), { likes: post.likes });
+        } catch (err) {
+          console.warn('Could not sync like:', err);
+        }
+      }
+    }
+
+    async function togglePinCurrentPost() {
+      if (!isAuthorSignedIn) return;
+      const post = allPosts.find((p) => p.id === currentReaderPostId);
+      if (!post) return;
+
+      post.pinned = !post.pinned;
+      readerPinnedBadge.classList.toggle('hidden', !post.pinned);
+      readerPinBtn.textContent = post.pinned ? 'Unpin' : 'Pin';
+      renderFeed();
+      showToast(post.pinned ? 'Pinned to top of blog!' : 'Unpinned from top.');
+
+      if (useCloudStorage && postsCollectionRef) {
+        try {
+          await updateDoc(doc(postsCollectionRef, post.id), { pinned: post.pinned });
+        } catch (err) {
+          console.warn('Could not sync pin state:', err);
+        }
+      }
+    }
+
+    async function addCommentToCurrentPost(e) {
+      e.preventDefault();
+      const post = allPosts.find((p) => p.id === currentReaderPostId);
+      if (!post) return;
+
+      const author = commentNameInput.value.trim();
+      const text = commentTextInput.value.trim();
+      if (!author || !text) return;
+
+      const newComment = {
+        id: 'c-' + Date.now(),
+        author,
+        text,
+        createdAt: Date.now(),
+      };
+
+      post.comments = [...(post.comments || []), newComment];
+      commentTextInput.value = '';
+      renderComments(post);
+      renderFeed();
+      showToast('Comment posted!');
+
+      if (useCloudStorage && postsCollectionRef) {
+        try {
+          await updateDoc(doc(postsCollectionRef, post.id), { comments: post.comments });
+        } catch (err) {
+          console.warn('Could not sync comment:', err);
+        }
+      }
+    }
+
+    async function deleteComment(postId, commentId) {
+      if (!isAuthorSignedIn) return;
+      const post = allPosts.find((p) => p.id === postId);
+      if (!post) return;
+
+      post.comments = (post.comments || []).filter((c) => c.id !== commentId);
+      renderComments(post);
+      renderFeed();
+      showToast('Comment removed.');
+
+      if (useCloudStorage && postsCollectionRef) {
+        try {
+          await updateDoc(doc(postsCollectionRef, post.id), { comments: post.comments });
+        } catch (err) {
+          console.warn('Could not sync comment deletion:', err);
+        }
+      }
+    }
+
+    // ==================== POST EDITOR ====================
+    function updateWordCountAndAutosave() {
+      const text = stripHtml(editorContent.innerHTML).trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      editorWordCount.textContent = `${words} ${words === 1 ? 'word' : 'words'} · ${mins} min read`;
+
+      if (!editingPostId) {
+        editorAutosaveStatus.textContent = 'Saving...';
+        clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(() => {
+          autosavedWork = {
+            title: editorTitle.value,
+            tags: editorTags.value,
+            excerpt: editorExcerpt.value,
+            mood: editorMood.value,
+            music: editorMusic.value,
+            pinned: editorPinned.checked,
+            coverUrl: editorCoverUrl.value,
+            content: editorContent.innerHTML,
+          };
+          editorAutosaveStatus.textContent = 'Auto-saved in session';
+        }, 600);
+      }
+    }
+
+    function updateCoverPreview(url) {
+      if (url && url.trim()) {
+        editorCoverPreview.src = url.trim();
+        editorCoverPreviewWrap.classList.remove('hidden');
+      } else {
+        editorCoverPreview.src = '';
+        editorCoverPreviewWrap.classList.add('hidden');
+      }
+    }
+
+    function openEditor(postToEdit = null) {
+      if (!isAuthorSignedIn) {
+        openAuthModal();
+        return;
+      }
+
+      if (postToEdit) {
+        editingPostId = postToEdit.id;
+        editorModeLabel.textContent = postToEdit.status === 'draft' ? 'Editing Draft' : 'Editing Note';
+        editorSaveLabel.textContent = postToEdit.status === 'draft' ? 'Publish' : 'Save Changes';
+        editorTitle.value = postToEdit.title || '';
+        editorTags.value = (postToEdit.tags || []).join(', ');
+        editorExcerpt.value = postToEdit.excerpt || '';
+        editorMood.value = postToEdit.mood || '';
+        editorMusic.value = postToEdit.listeningTo || '';
+        editorPinned.checked = Boolean(postToEdit.pinned);
+        editorCoverUrl.value = postToEdit.coverImage || '';
+        updateCoverPreview(postToEdit.coverImage || '');
+        editorContent.innerHTML = postToEdit.content || '';
+        editorAutosaveStatus.textContent = 'Editing saved note';
+      } else {
+        editingPostId = null;
+        editorModeLabel.textContent = 'New Note';
+        editorSaveLabel.textContent = 'Publish';
+        if (autosavedWork && (autosavedWork.title || stripHtml(autosavedWork.content).trim())) {
+          editorTitle.value = autosavedWork.title || '';
+          editorTags.value = autosavedWork.tags || '';
+          editorExcerpt.value = autosavedWork.excerpt || '';
+          editorMood.value = autosavedWork.mood || '';
+          editorMusic.value = autosavedWork.music || '';
+          editorPinned.checked = Boolean(autosavedWork.pinned);
+          editorCoverUrl.value = autosavedWork.coverUrl || '';
+          updateCoverPreview(autosavedWork.coverUrl || '');
+          editorContent.innerHTML = autosavedWork.content || '';
+          editorAutosaveStatus.textContent = 'Restored auto-saved note';
+        } else {
+          editorTitle.value = '';
+          editorTags.value = '';
+          editorExcerpt.value = '';
+          editorMood.value = '';
+          editorMusic.value = '';
+          editorPinned.checked = false;
+          editorCoverUrl.value = '';
+          updateCoverPreview('');
+          editorContent.innerHTML = '';
+          editorAutosaveStatus.textContent = 'Ready to write';
+        }
+      }
+
+      updateWordCountAndAutosave();
+      showView('editor');
+      editorTitle.focus();
+    }
+
+    async function savePost(targetStatus = 'published') {
+      // Unlock audio synchronously on button click so Easter egg sound plays cleanly
+      if (targetStatus === 'published') unlockAudioContext();
+
+      const title = editorTitle.value.trim();
+      const content = editorContent.innerHTML.trim();
+
+      if (!title) {
+        showToast('Please add a title for your note.');
+        editorTitle.focus();
+        return;
+      }
+      if (!stripHtml(content).trim() && !content.includes('<img')) {
+        showToast('Write a little something before saving.');
+        editorContent.focus();
+        return;
+      }
+
+      const tags = editorTags.value
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      const rawExcerpt = editorExcerpt.value.trim();
+      const excerpt = rawExcerpt || stripHtml(content).slice(0, 140).trim();
+      const coverImage = editorCoverUrl.value.trim();
+      const existingPost = editingPostId ? allPosts.find((p) => p.id === editingPostId) : null;
+      const isPublishingForFirstTime =
+        targetStatus === 'published' && (!existingPost || existingPost.status === 'draft');
+
+      const postPayload = {
+        title,
+        tags: tags.length ? tags : ['Notes'],
+        excerpt,
+        mood: editorMood.value.trim(),
+        listeningTo: editorMusic.value.trim(),
+        pinned: editorPinned.checked,
+        status: targetStatus,
+        coverImage,
+        content,
+        authorName: authorDisplayName || 'Ananya',
+        likes: existingPost ? Number(existingPost.likes || 0) : 0,
+        comments: existingPost ? existingPost.comments || [] : [],
+        updatedAt: Date.now(),
+      };
+
+      // Guard against Firestore's 1MB document limit when multiple photos are embedded
+      const approxBytes = new Blob([JSON.stringify(postPayload)]).size;
+      if (approxBytes > 920000) {
+        showToast('Photos are too large to save together. Try smaller or fewer images.');
+        return;
+      }
+
+      editorSaveBtn.disabled = true;
+      editorDraftBtn.disabled = true;
+      editorSaveLabel.textContent = 'Saving...';
+
+      const targetEditId = editingPostId;
+
+      const finishSaveUI = (savedId) => {
+        if (!targetEditId) autosavedWork = null;
+        if (targetStatus === 'draft') {
+          feedTab = 'drafts';
+          renderTagFilters();
+          renderFeed();
+          showToast('Saved to Drafts!');
+          showView('feed');
+        } else {
+          feedTab = 'published';
+          renderTagFilters();
+          renderFeed();
+          showToast(isPublishingForFirstTime ? 'Note published!' : 'Note updated!');
+          openReader(savedId);
+          if (isPublishingForFirstTime) triggerWhooshEasterEgg();
+        }
+      };
+
+      try {
+        if (useCloudStorage && postsCollectionRef) {
+          if (targetEditId) {
+            await updateDoc(doc(postsCollectionRef, targetEditId), postPayload);
+            const idx = allPosts.findIndex((p) => p.id === targetEditId);
+            if (idx !== -1) allPosts[idx] = { ...allPosts[idx], ...postPayload };
+            finishSaveUI(targetEditId);
+          } else {
+            const newPostData = { ...postPayload, createdAt: Date.now() };
+            const docRef = await addDoc(postsCollectionRef, newPostData);
+            if (!allPosts.some((p) => p.id === docRef.id)) {
+              allPosts.unshift({ id: docRef.id, ...newPostData });
+            }
+            finishSaveUI(docRef.id);
+          }
+        } else {
+          if (targetEditId) {
+            const idx = allPosts.findIndex((p) => p.id === targetEditId);
+            if (idx !== -1) allPosts[idx] = { ...allPosts[idx], ...postPayload };
+            finishSaveUI(targetEditId);
+          } else {
+            const newId = 'post-' + Date.now();
+            allPosts.unshift({ id: newId, ...postPayload, createdAt: Date.now() });
+            finishSaveUI(newId);
+          }
+        }
+      } catch (err) {
+        console.error('Error saving post:', err);
+        if (targetEditId) {
+          const idx = allPosts.findIndex((p) => p.id === targetEditId);
+          if (idx !== -1) allPosts[idx] = { ...allPosts[idx], ...postPayload };
+          finishSaveUI(targetEditId);
+        } else {
+          const fallbackId = 'post-' + Date.now();
+          allPosts.unshift({ id: fallbackId, ...postPayload, createdAt: Date.now() });
+          finishSaveUI(fallbackId);
+        }
+      } finally {
+        editorSaveBtn.disabled = false;
+        editorDraftBtn.disabled = false;
+        editorSaveLabel.textContent = editingPostId ? 'Save Changes' : 'Publish';
+      }
+    }
+
+    async function deleteCurrentPost() {
+      if (!currentReaderPostId) return;
+      const targetId = currentReaderPostId;
+
+      try {
+        if (useCloudStorage && postsCollectionRef) {
+          await deleteDoc(doc(postsCollectionRef, targetId));
+        }
+      } catch (err) {
+        console.warn('Cloud delete failed, removing from view:', err);
+      }
+
+      allPosts = allPosts.filter((p) => p.id !== targetId);
+      currentReaderPostId = null;
+      closeDeleteModal();
+      renderTagFilters();
+      renderFeed();
+      showView('feed');
+      showToast('Note deleted.');
+    }
+
+    // ==================== MODALS & TOOLBAR ====================
+    function openAuthModal() {
+      authorPasswordInput.value = '';
+      authErrorMsg.classList.add('hidden');
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      if (authorEmailInput.value.trim()) {
+        authorPasswordInput.focus();
+      } else {
+        authorEmailInput.focus();
+      }
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    function renderAboutModal() {
+      aboutTaglineDisplay.textContent = aboutProfile.tagline;
+      aboutBioDisplay.textContent = aboutProfile.bio;
+      aboutLinksDisplay.innerHTML = '';
+
+      const links = [
+        { label: 'Instagram', url: aboutProfile.instagram },
+        { label: 'Spotify', url: aboutProfile.spotify },
+      ].filter((l) => l.url && l.url.trim());
+
+      links.forEach((l) => {
+        const a = document.createElement('a');
+        a.href = l.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className =
+          'px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand dark:bg-darkBg text-espresso dark:text-darkCream hover:bg-terracotta/15 hover:text-terracotta transition-colors';
+        a.textContent = `${l.label} ↗`;
+        aboutLinksDisplay.appendChild(a);
+      });
+
+      aboutAuthorEditWrap.classList.toggle('hidden', !isAuthorSignedIn);
+    }
+
+    function openAboutModal() {
+      aboutViewMode.classList.remove('hidden');
+      aboutEditMode.classList.add('hidden');
+      renderAboutModal();
+      aboutModal.classList.remove('hidden');
+      aboutModal.classList.add('flex');
+    }
+
+    function closeAboutModal() {
+      aboutModal.classList.add('hidden');
+      aboutModal.classList.remove('flex');
+    }
+
+    function openLinkModal() {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && editorContent.contains(sel.anchorNode)) {
+        savedEditorRange = sel.getRangeAt(0).cloneRange();
+        linkTextInput.value = sel.toString();
+      } else {
+        savedEditorRange = null;
+        linkTextInput.value = '';
+      }
+      linkUrlInput.value = '';
+      linkModal.classList.remove('hidden');
+      linkModal.classList.add('flex');
+      linkUrlInput.focus();
+    }
+
+    function closeLinkModal() {
+      linkModal.classList.add('hidden');
+      linkModal.classList.remove('flex');
+    }
+
+    function insertLinkIntoEditor(text, url) {
+      if (!url) return;
+      const safeUrl = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+      editorContent.focus();
+      const sel = window.getSelection();
+      if (savedEditorRange && sel) {
+        sel.removeAllRanges();
+        sel.addRange(savedEditorRange);
+      }
+      const a = document.createElement('a');
+      a.href = safeUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = text || safeUrl;
+
+      if (sel && sel.rangeCount > 0 && editorContent.contains(sel.anchorNode)) {
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(a);
+        range.collapse(false);
+      } else {
+        editorContent.appendChild(a);
+      }
+      updateWordCountAndAutosave();
+      closeLinkModal();
+    }
+
+    function openImageModal() {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && editorContent.contains(sel.anchorNode)) {
+        savedEditorRange = sel.getRangeAt(0).cloneRange();
+      } else {
+        savedEditorRange = null;
+      }
+      inlineImgUrl.value = '';
+      inlineImgFile.value = '';
+      imageModal.classList.remove('hidden');
+      imageModal.classList.add('flex');
+    }
+
+    function closeImageModal() {
+      imageModal.classList.add('hidden');
+      imageModal.classList.remove('flex');
+    }
+
+    function insertImageIntoEditor(src) {
+      if (!src) return;
+      editorContent.focus();
+      const sel = window.getSelection();
+      if (savedEditorRange && sel) {
+        sel.removeAllRanges();
+        sel.addRange(savedEditorRange);
+      }
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Photo';
+      const wrapper = document.createElement('p');
+      wrapper.appendChild(img);
+
+      if (sel && sel.rangeCount > 0 && editorContent.contains(sel.anchorNode)) {
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(wrapper);
+        range.collapse(false);
+      } else {
+        editorContent.appendChild(wrapper);
+      }
+      closeImageModal();
+    }
+
+    function openDeleteModal() {
+      deleteModal.classList.remove('hidden');
+      deleteModal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    brandHomeBtn.addEventListener('click', () => showView('feed'));
+    navAboutBtn.addEventListener('click', openAboutModal);
+    bannerAboutBtn.addEventListener('click', openAboutModal);
+    readerBackBtn.addEventListener('click', () => showView('feed'));
+    editorCancelBtn.addEventListener('click', () => showView('feed'));
+
+    tabPublishedBtn.addEventListener('click', () => {
+      feedTab = 'published';
+      renderTagFilters();
+      renderFeed();
+    });
+    tabDraftsBtn.addEventListener('click', () => {
+      feedTab = 'drafts';
+      renderTagFilters();
+      renderFeed();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderFeed();
+    });
+
+    navWriteBtn.addEventListener('click', () => openEditor(null));
+
+    navAuthBtn.addEventListener('click', async () => {
+      if (isAuthorSignedIn) {
+        try {
+          if (auth) await signOut(auth);
+        } catch (err) {
+          console.warn('Sign out error:', err);
+        }
+        isAuthorSignedIn = false;
+        syncAuthUI();
+        renderTagFilters();
+        renderFeed();
+        if (!editorView.classList.contains('hidden')) showView('feed');
+        showToast('Signed out of author mode.');
+      } else {
+        openAuthModal();
+      }
+    });
+
+    async function handleAuthorLogin() {
+      const email = authorEmailInput.value.trim();
+      const password = authorPasswordInput.value;
+
+      if (!email || !password) {
+        authErrorMsg.textContent = 'Please enter both your email and password.';
+        authErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      if (!auth) {
+        authErrorMsg.textContent = 'Firebase Auth is not connected yet.';
+        authErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      authConfirmBtn.disabled = true;
+      authConfirmBtn.textContent = 'Signing in...';
+      authErrorMsg.classList.add('hidden');
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        closeAuthModal();
+        showToast(`Welcome back, ${authorDisplayName}!`);
+      } catch (err) {
+        console.warn('Author sign-in failed:', err.code || err);
+        if (err.code === 'auth/operation-not-allowed') {
+          authErrorMsg.textContent = 'Please enable Email/Password login in Firebase Console first.';
+        } else if (err.code === 'auth/too-many-requests') {
+          authErrorMsg.textContent = 'Too many attempts. Please wait a minute and try again.';
+        } else {
+          authErrorMsg.textContent = 'Incorrect email or password. Please try again.';
+        }
+        authErrorMsg.classList.remove('hidden');
+        authorPasswordInput.focus();
+      } finally {
+        authConfirmBtn.disabled = false;
+        authConfirmBtn.textContent = 'Sign In';
+      }
+    }
+
+    authModalClose.addEventListener('click', closeAuthModal);
+    authCancelBtn.addEventListener('click', closeAuthModal);
+    authConfirmBtn.addEventListener('click', handleAuthorLogin);
+    authorPasswordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleAuthorLogin();
+    });
+
+    aboutModalClose.addEventListener('click', closeAboutModal);
+    aboutEditToggleBtn.addEventListener('click', () => {
+      aboutTaglineInput.value = aboutProfile.tagline;
+      aboutBioInput.value = aboutProfile.bio;
+      aboutIgInput.value = aboutProfile.instagram;
+      aboutSpotifyInput.value = aboutProfile.spotify;
+      aboutViewMode.classList.add('hidden');
+      aboutEditMode.classList.remove('hidden');
+    });
+
+    aboutEditCancelBtn.addEventListener('click', () => {
+      aboutEditMode.classList.add('hidden');
+      aboutViewMode.classList.remove('hidden');
+    });
+
+    aboutEditSaveBtn.addEventListener('click', async () => {
+      aboutProfile.tagline = aboutTaglineInput.value.trim() || aboutProfile.tagline;
+      aboutProfile.bio = aboutBioInput.value.trim() || aboutProfile.bio;
+      aboutProfile.instagram = aboutIgInput.value.trim();
+      aboutProfile.spotify = aboutSpotifyInput.value.trim();
+
+      if (useCloudStorage && profileDocRef) {
+        try {
+          await setDoc(profileDocRef, aboutProfile, { merge: true });
+        } catch (err) {
+          console.warn('Could not sync profile to cloud:', err);
+          showToast('Could not save profile to cloud.');
+          return;
+        }
+      }
+
+      showToast('Profile updated!');
+      renderAboutModal();
+      aboutEditMode.classList.add('hidden');
+      aboutViewMode.classList.remove('hidden');
+    });
+
+    readerPinBtn.addEventListener('click', togglePinCurrentPost);
+    readerEditBtn.addEventListener('click', () => {
+      const post = allPosts.find((p) => p.id === currentReaderPostId);
+      if (post) openEditor(post);
+    });
+    readerDeleteBtn.addEventListener('click', openDeleteModal);
+    readerLikeBtn.addEventListener('click', toggleLikeCurrentPost);
+    readerShareBtn.addEventListener('click', () => {
+      const baseUrl = window.location.href.split('#')[0];
+      copyTextToClipboard(`${baseUrl}#post=${currentReaderPostId}`);
+    });
+    commentForm.addEventListener('submit', addCommentToCurrentPost);
+
+    deleteCancelBtn.addEventListener('click', closeDeleteModal);
+    deleteConfirmBtn.addEventListener('click', deleteCurrentPost);
+
+    editorSaveBtn.addEventListener('click', () => savePost('published'));
+    editorDraftBtn.addEventListener('click', () => savePost('draft'));
+
+    [editorTitle, editorTags, editorExcerpt, editorMood, editorMusic, editorContent].forEach((el) => {
+      el.addEventListener('input', updateWordCountAndAutosave);
+    });
+    editorPinned.addEventListener('change', updateWordCountAndAutosave);
+
+    editorCoverUrl.addEventListener('input', (e) => {
+      updateCoverPreview(e.target.value);
+      updateWordCountAndAutosave();
+    });
+    editorCoverClear.addEventListener('click', () => {
+      editorCoverUrl.value = '';
+      editorCoverFile.value = '';
+      updateCoverPreview('');
+    });
+
+    editorCoverFile.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 900, 0.72);
+        editorCoverUrl.value = compressed;
+        updateCoverPreview(compressed);
+      } catch {
+        showToast('Could not read that photo.');
+      }
+    });
+
+    // Formatting toolbar buttons
+    document.querySelectorAll('.toolbar-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        editorContent.focus();
+        const cmd = btn.getAttribute('data-cmd');
+        const block = btn.getAttribute('data-block');
+        if (cmd) {
+          document.execCommand(cmd, false, null);
+        } else if (block) {
+          document.execCommand('formatBlock', false, block);
+        }
+        updateWordCountAndAutosave();
+      });
+    });
+
+    toolbarLinkBtn.addEventListener('click', openLinkModal);
+    linkModalClose.addEventListener('click', closeLinkModal);
+    linkModalCancel.addEventListener('click', closeLinkModal);
+    linkModalInsert.addEventListener('click', () => {
+      const url = linkUrlInput.value.trim();
+      const text = linkTextInput.value.trim();
+      if (!url) {
+        showToast('Please enter a link URL.');
+        return;
+      }
+      insertLinkIntoEditor(text, url);
+    });
+
+    toolbarImageBtn.addEventListener('click', openImageModal);
+    imageModalClose.addEventListener('click', closeImageModal);
+    imageModalCancel.addEventListener('click', closeImageModal);
+    imageModalInsert.addEventListener('click', () => {
+      const url = inlineImgUrl.value.trim();
+      if (!url) {
+        showToast('Paste an image URL or choose a photo.');
+        return;
+      }
+      insertImageIntoEditor(url);
+    });
+
+    inlineImgFile.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 900, 0.72);
+        insertImageIntoEditor(compressed);
+      } catch {
+        showToast('Could not read that photo.');
+      }
+    });
+
+    // Close modals when clicking backdrop
+    [authModal, aboutModal, linkModal, imageModal, deleteModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    // ==================== CLOUD INITIALIZATION (FIREBASE FIRESTORE) ====================
+    function setCloudStatus(connected, label) {
+      if (!cloudStatusDot || !cloudStatusText) return;
+      cloudStatusDot.className = connected
+        ? 'w-1.5 h-1.5 rounded-full bg-sage'
+        : 'w-1.5 h-1.5 rounded-full bg-terracotta';
+      cloudStatusText.textContent = label;
+    }
+
+    // Subscribe to posts using a query that respects Firestore Security Rules:
+    // - Public visitors only request published posts
+    // - Signed-in author (Ananya) can read both published posts and drafts
+    function subscribeToPosts() {
+      if (!postsCollectionRef) return;
+      if (unsubscribePosts) {
+        unsubscribePosts();
+        unsubscribePosts = null;
+      }
+
+      const postsQuery = isAuthorSignedIn
+        ? postsCollectionRef
+        : query(postsCollectionRef, where('status', '==', 'published'));
+
+      unsubscribePosts = onSnapshot(
+        postsQuery,
+        async (snapshot) => {
+          setCloudStatus(true, 'Firebase Connected');
+
+          // Only seed starter posts when Ananya is signed in and the database is empty
+          if (snapshot.empty && isAuthorSignedIn && !hasSeededCloud) {
+            hasSeededCloud = true;
+            for (const starter of STARTER_POSTS) {
+              const { id, ...data } = starter;
+              try {
+                await addDoc(postsCollectionRef, data);
+              } catch (seedErr) {
+                console.warn('Could not seed starter post:', seedErr);
+              }
+            }
+            return;
+          }
+
+          if (!snapshot.empty) {
+            const cloudPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            cloudPosts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            allPosts = cloudPosts;
+            renderTagFilters();
+            renderFeed();
+          }
+        },
+        (error) => {
+          console.warn('Cloud listener error:', error);
+          setCloudStatus(false, 'Firebase Rules Needed');
+        }
+      );
+    }
+
+    async function initCloudSync() {
+      try {
+        const hasPersonalConfig = Boolean(MY_FIREBASE_CONFIG.apiKey && MY_FIREBASE_CONFIG.projectId);
+        if (!hasPersonalConfig) {
+          setCloudStatus(false, 'Session Mode (Add Firebase keys)');
+          return;
+        }
+
+        const app = initializeApp(MY_FIREBASE_CONFIG);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        postsCollectionRef = collection(db, 'posts');
+        profileDocRef = doc(db, 'settings', 'profile');
+        useCloudStorage = true;
+
+        // Load saved About profile from cloud
+        try {
+          const profileSnap = await getDoc(profileDocRef);
+          if (profileSnap.exists()) {
+            const p = profileSnap.data();
+            aboutProfile = {
+              tagline: p.tagline || aboutProfile.tagline,
+              bio: p.bio || aboutProfile.bio,
+              instagram: p.instagram ?? aboutProfile.instagram,
+              spotify: p.spotify ?? aboutProfile.spotify,
+            };
+            renderAboutModal();
+          }
+        } catch (profileErr) {
+          console.warn('Profile sync skipped:', profileErr);
+        }
+
+        // Listen for real Firebase Email/Password sign-in state
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          isAuthorSignedIn = Boolean(user && !user.isAnonymous && user.email);
+          syncAuthUI();
+          subscribeToPosts();
+        });
+      } catch (err) {
+        console.warn('Cloud sync unavailable:', err);
+        useCloudStorage = false;
+        setCloudStatus(false, 'Session Mode (Add Firebase keys)');
+      }
+    }
+
+    // ==================== BOOTSTRAP ====================
+    function initApp() {
+      syncThemeIcons();
+      syncAuthUI();
+      renderTagFilters();
+      renderFeed();
+
+      // Open shared post directly if URL has #post=<id>
+      const hashMatch = window.location.hash.match(/^#post=(.+)$/);
+      if (hashMatch && allPosts.some((p) => p.id === hashMatch[1])) {
+        openReader(hashMatch[1]);
+      } else {
+        showView('feed');
+      }
+
+      initCloudSync();
+    }
+
+    initApp();
+  </script>
+
+</body></html>
